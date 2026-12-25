@@ -1,5 +1,11 @@
 <!DOCTYPE html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>漢字のぼうけん</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>漢字のぼうけん</title><meta name="author" content="カワイ（KawaiLab）"><meta name="copyright" content="© 2026 カワイ（KawaiLab）">
+<!--
+  漢字のぼうけん  © 2026 カワイ（KawaiLab）
+  学校の授業や家庭学習で、自由に使えます。公開しているURLを知らせることも自由です。
+  作者にことわりなく、このファイル・コード・絵・問題・文章を、再配布・転載・改変・販売することを禁じます。
+  第三者の素材とソフト（字の形と書き順＝KanjiVG © Ulrich Apel, CC BY-SA 3.0、QRコードの部品、フォントなど）は、それぞれの利用条件に従います。
+-->
 <link rel="icon" href="img/i5.webp"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Klee+One:wght@600&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@800&text=%E6%BC%A2%E5%AD%97%E3%81%AE%E3%81%BC%E3%81%86%E3%81%91%E3%82%93%E7%99%BD%E3%81%84%E5%A4%9C%E3%81%A8%E5%90%8D%E5%89%8D%E3%81%AA&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><link rel="preload" as="image" href="img/tsky.webp">
 <style>:root{--ink:#1f2a4d;--paper:#fffdf4;--ky:"UD デジタル 教科書体 NP-R","UD Digi Kyokasho NP-R","YuKyokasho Yoko","YuKyokasho","Klee One","Klee",serif;font-size:18px}
@@ -190,6 +196,7 @@ html[data-z="1"]{font-size:16px}html[data-z="2"]{font-size:18px}
 @media(max-height:480px){.opin.na{padding-top:22px;gap:2px}.opin.na:before{top:50%;height:120vh}}
 .scene:has(.say:not([hidden])) .fname{opacity:0}
 .hnx{max-width:760px;margin:10px auto 4px;background:#fff6da;border:3px solid #f2c763;border-radius:24px;padding:14px 18px;text-align:center;width:calc(100% - 28px)}.hnx p{font-size:1.1rem;font-weight:700;margin-bottom:10px}#hon .hc.yo{width:100%}
+.saku{margin:2px 0 0;font-size:11px;line-height:1.35;color:#fff;text-shadow:0 1px 3px #000,0 0 4px #000}
 </style></head><body>
 <main><div class="scr" id="title"></div><div class="scr" id="egg"></div><div class="scr" id="home"></div><div class="scr" id="tatakai"></div><div class="scr" id="kekka"></div><div class="scr" id="shinka"></div><div class="scr" id="nakama"></div><div class="scr" id="mono"></div><div class="scr" id="zukan"></div><div class="scr" id="hon"></div><div class="scr" id="koyomi"></div><div class="scr" id="dougu"></div><div class="scr" id="okuru"></div><div class="scr" id="namae"></div><div class="scr" id="kawa"></div><div class="scr" id="sensei"></div></main>
 <nav id="nav" hidden><button data-go="zukan"><img src="img/i0.webp" alt=""><span>ずかん</span></button><button data-go="hon"><img src="img/i1.webp" alt=""><span>ものがたり</span></button><button data-go="home"><img src="img/i2.webp" alt=""><span>ホーム</span></button><button data-go="koyomi"><img src="img/i3.webp" alt=""><span>カレンダー</span></button><button data-go="dougu"><img src="img/i4.webp" alt=""><span>どうぐや</span></button></nav>
@@ -3206,7 +3213,7 @@ function codeCard(first){return new Promise(r=>{const m=modal('<div class="cc"><
 /* first＝開いた ときだけ、登場から 見せる（2.6秒で ボタン） */
 function title(first){if(BT)BT.alive=false;BT=null;MUS.stop();const ps=players(),s=show('title');titleArt(s,!!first&&!window.__noSplash);if(!window.__fast&&OTO.on){const f=()=>setTimeout(()=>MUS.load('kako'),100);document.readyState==='complete'?f():addEventListener('load',f,{once:true});}   /* トップの 絵が 先。曲は そのあと */
   
-  s.append(el('<div class="tbtn">'+(ps.length?'<div class="plist">'+ps.map((p,i)=>'<button class="pl" data-i="'+i+'">'+img('a'+p.egg+p.form)+'<span><b>'+esc(p.name)+'</b><small>つづきから</small></span></button>').join('')+'</div>':'')+'<div class="row"><button class="btn '+(ps.length?'glass':'gold')+'" id="tn">'+(ps.length?'べつの 人が はじめる':'はじめる')+'</button></div><div class="row"><button class="lnk" id="ts">先生の画面</button></div></div>'));
+  s.append(el('<div class="tbtn">'+(ps.length?'<div class="plist">'+ps.map((p,i)=>'<button class="pl" data-i="'+i+'">'+img('a'+p.egg+p.form)+'<span><b>'+esc(p.name)+'</b><small>つづきから</small></span></button>').join('')+'</div>':'')+'<div class="row"><button class="btn '+(ps.length?'glass':'gold')+'" id="tn">'+(ps.length?'べつの 人が はじめる':'はじめる')+'</button></div><div class="row"><button class="lnk" id="ts">先生の画面</button></div><p class="saku">© 2026 カワイ（KawaiLab）｜授業で自由に使えます｜無断の再配布・改変は禁止</p></div>'));
   /* 音は、さわってから 鳴りはじめる */
   s.onpointerdown=e=>{if(!e.target.closest('button')&&!MUS.now()&&!S)MUS.play('dai',{at:1.45,in:.1});};
   $$('.pl',s).forEach(b=>b.onclick=()=>enter(ps[+b.dataset.i]));$('#tn').onclick=begin;$('#ts').onclick=()=>{location.hash='';MUS.stop();sensei();};}
